@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kâğıdın Yolculuğu | Göktaş Matbaa</title>
+  <meta name="description" content="Boş bir kâğıt basılır, kesilir ve kutuya dönüşür. Göktaş Matbaa'nın üretimini kaydırarak 3 boyutlu gezin.">
+  <meta name="theme-color" content="#cfc3aa">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://cigdem-gokdas.github.io/kagidin-yolculugu/">
+  <meta property="og:title" content="Kâğıdın Yolculuğu | Göktaş Matbaa">
+  <meta property="og:description" content="Boş bir kâğıt basılır, kesilir ve kutuya dönüşür. Kaydırın, birlikte izleyelim.">
+  <meta property="og:image" content="https://cigdem-gokdas.github.io/kagidin-yolculugu/assets/onizleme.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/full.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.core.js" crossorigin>
+  <script type="importmap">
+  {"imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  }}
+  </script>
+</head>
+<body>
+  <a class="atla" href="#teklif">Teklif formuna geç</a>
+  <canvas id="sahne" aria-hidden="true"></canvas>
+
+  <header class="ust">
+    <a class="marka" href="#bas" aria-label="Göktaş Matbaa, başa dön">
+      <img src="./assets/logo.webp" alt="Göktaş Matbaa" width="1000" height="350">
+    </a>
+    <nav aria-label="İletişim">
+      <a class="ara" href="tel:+905343256368">0534 325 63 68</a>
+      <a class="dugme" href="#teklif">Teklif alın</a>
+    </nav>
+  </header>
+
+  <nav class="serit" aria-label="Yolculuğun durakları"></nav>
+
+  <main>
+    <section id="bas" data-ad="Boş kâğıt" data-renk="#fffdf8" style="--boy:130">
+      <div class="yazi">
+        <h1>Kâğıdın yolculuğu</h1>
+        <p>Bu boş kâğıt birazdan basılacak, kesilecek ve bir kutuya dönüşecek. Kaydırın, birlikte izleyelim.</p>
+      </div>
+    </section>
+    <section id="c" data-ad="Camgöbeği" data-renk="#1ba9dc" style="--boy:120">
+      <div class="yazi"><h2>Camgöbeği</h2><p>İlk renk. Baskıdan önce dosyanızın ölçüsünü, taşmasını, çözünürlüğünü ve renklerini kontrol ederiz.</p></div>
+    </section>
+    <section id="m" data-ad="Macenta" data-renk="#d92b74" style="--boy:120" class="acik">
+      <div class="yazi"><h2>Macenta</h2><p>İkinci renk ilkinin üstüne oturur. Üretim boyunca renkleri dengeli ve markanıza uygun tutarız.</p></div>
+    </section>
+    <section id="y" data-ad="Sarı" data-renk="#f6c917" style="--boy:120">
+      <div class="yazi"><h2>Sarı</h2><p>Aynı renk her kâğıtta başka görünür. İşinize uygun kâğıdı birlikte seçeriz.</p></div>
+    </section>
+    <section id="k" data-ad="Siyah" data-renk="#1b1d20" style="--boy:120" class="acik">
+      <div class="yazi"><h2>Siyah</h2><p>Son renk detayı netleştirir. Dört renk üst üste geldi, desen tamam.</p></div>
+    </section>
+    <section id="varak" data-ad="Varak ve gofre" data-renk="#e6aa37" style="--boy:190" class="acik">
+      <div class="yazi"><h2>Varak ve gofre</h2><p>Altın gibi parlar, parmakla hissedilir. Lak ve selefonla yüzeyi korur, etkiyi güçlendiririz.</p></div>
+    </section>
+    <section id="kesim" data-ad="Özel kesim" data-renk="#c79a62" style="--boy:140" class="acik">
+      <div class="yazi"><h2>Özel kesim</h2><p>Ürüne özel kalıp iner. Fazla kâğıt düşer, geriye kutunun açık hali kalır.</p></div>
+    </section>
+    <section id="katlama" data-ad="Katlama" data-renk="#1f679b" style="--boy:240" class="acik">
+      <div class="yazi"><h2>Düz karton, kutu oldu</h2><p>Kırım çizgilerinden katlanır, yapıştırılır ve formunu bulur.</p></div>
+    </section>
+    <section id="seri" data-ad="Seri üretim" data-renk="#294b60" style="--boy:160" class="acik">
+      <div class="yazi"><h2>Bir kutudan binlercesine</h2><p>Hat boyunca formu, yüzeyi ve çıkış kalitesini takip ederiz.</p></div>
+    </section>
+    <section id="ambalaj" data-ad="Ambalaj" data-renk="#1f679b" style="--boy:120">
+      <div class="yazi"><h2>Kutu ve özel ambalaj</h2><p>Karton kutu, ürün kılıfı, kâğıt çanta, özel kesim.</p></div>
+    </section>
+    <section id="kurumsal" data-ad="Kurumsal" data-renk="#ee5f4b" style="--boy:120">
+      <div class="yazi"><h2>Kurumsal baskı</h2><p>Kartvizit, dosya, broşür, antetli kâğıt.</p></div>
+    </section>
+    <section id="yayin" data-ad="Yayın" data-renk="#102633" style="--boy:200">
+      <div class="yazi"><h2>Katalog ve yayın</h2><p>Katalog, kitap, afiş, etiket. Tel dikişten sert kapağa uygun cilt.</p></div>
+    </section>
+
+    <section id="matbaa" data-ad="Matbaamız" data-renk="#829aa3" class="kagit">
+      <div class="ic">
+        <h2>Yolculuk burada geçiyor</h2>
+        <p class="giris">Zeytinburnu'ndaki matbaamız. Baskıdan yapıştırmaya kadar her adımda işinizin başındayız.</p>
+        <div class="fotolar">
+          <figure><img src="./assets/baski.webp" width="1400" height="787" loading="lazy" alt="Matbaadaki beş üniteli ofset baskı makinesi"><figcaption>Ofset baskı hattı</figcaption></figure>
+          <figure><img src="./assets/yapistirma.webp" width="1400" height="788" loading="lazy" alt="Kutu katlama ve yapıştırma makinesi, yanında kesilmiş kartonlar"><figcaption>Kutu katlama ve yapıştırma</figcaption></figure>
+        </div>
+        <ol class="adimlar">
+          <li><h3>Dinleriz</h3><p>Ürün, adet, ölçü, termin ve bütçeyi netleştiririz.</p></li>
+          <li><h3>Öneririz</h3><p>Kâğıdı, baskı tekniğini ve son işlemi seçeriz.</p></li>
+          <li><h3>Üretiriz</h3><p>Onayınızdan sonra baskı ve uygulamalar başlar.</p></li>
+          <li><h3>Teslim ederiz</h3><p>Kesim, yüzey ve adet kontrolünden geçen işi paketleriz.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="son" data-ad="Sizin işiniz" data-renk="#e6aa37" style="--boy:210">
+      <div class="yazi"><h2>Sıradaki yolculuk sizin işinizin</h2><p>Kutunun içine bakın.</p></div>
+    </section>
+
+    <section id="teklif" class="form-bolum">
+      <div class="ic form-ic">
+        <form id="form" class="form">
+          <h2>Ne bastıralım?</h2>
+          <p>Kısaca anlatın, size uygun üretim seçeneklerini değerlendirelim.</p>
+          <div class="alanlar">
+            <label>Adınız veya firma<input name="ad" type="text" autocomplete="organization" required></label>
+            <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></label>
+            <label>E-posta<input name="eposta" type="email" autocomplete="email" placeholder="ornek@firma.com"></label>
+            <label>Ürün türü<select name="urun" required><option value="">Seçiniz</option><option>Kutu / ambalaj</option><option>Katalog / kitap</option><option>Kurumsal baskı</option><option>Etiket</option><option>Afiş / broşür</option><option>Diğer</option></select></label>
+            <label class="genis">Proje detayları<textarea name="mesaj" rows="4" placeholder="Ürün, adet, ölçü, malzeme ve teslim tarihi" required></textarea></label>
+          </div>
+          <button class="dugme" type="submit">WhatsApp'ta aç</button>
+          <p class="not">Bilgileriniz hazır mesaj olarak WhatsApp'ta açılır. Siz göndermeden bize ulaşmaz.</p>
+        </form>
+        <address>
+          <a href="tel:+905343256368">0534 325 63 68</a>
+          <a href="mailto:goktasmatbaacilik@gmail.com">goktasmatbaacilik@gmail.com</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=G%C3%B6kta%C5%9F+Matbaa+Maltepe+G%C3%BCm%C3%BC%C5%9Fsuyu+Cd.+28+Zeytinburnu+%C4%B0stanbul" target="_blank" rel="noopener">Maltepe, Gümüşsuyu Cd. No: 28 No: 144, Zeytinburnu, İstanbul</a>
+        </address>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
