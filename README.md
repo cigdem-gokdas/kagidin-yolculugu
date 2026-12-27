@@ -7,9 +7,9 @@
 
 # Kâğıdın yolculuğu
 
-**[Siteyi aç](https://cigdem-gokdas.github.io/kagidin-yolculugu/)**
+**[Siteyi aç](https://goktasmatbaa.netlify.app/)**
 
-İstanbul'daki Göktaş Matbaa için hazırladığım yeni site önerisi. Ziyaretçi sayfayı kaydırır ve boş bir kâğıdın basılıp kutuya dönüşmesini izler. Matbaanın hizmetlerini de yol boyunca öğrenir, sonunda teklif ister. Matbaanın [bugünkü sitesi](https://goktasmatbaa.netlify.app) ayrı duruyor.
+İstanbul'daki Göktaş Matbaa için hazırladığım site. Ziyaretçi sayfayı kaydırır ve boş bir kâğıdın basılıp kutuya dönüşmesini izler. Matbaanın hizmetlerini de yol boyunca öğrenir, sonunda teklif ister.
 
 <img src="docs/baski.jpg" width="860" alt="Kâğıt mavi odadan pembe odaya geçerken pembe merdanelerin arasına giriyor">
 
