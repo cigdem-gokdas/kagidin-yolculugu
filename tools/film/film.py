@@ -1,12 +1,12 @@
-"""Tanıtım filminin karelerini çizer: python3 tools/film/film.py yatay|dik <klasör> [ilk son | t t t --bak]
-Siteyi kendi sunucusunda açar, main.js'in döngüsü yerine film.js'i koyar. Playwright ve Chrome gerekir."""
+"""Tanıtım filminin karelerini çizer: python3 tools/film/film.py yatay|dik <klasör> [ilk son | t t t --bak] [--kod]
+Siteyi kendi sunucusunda açar, main.js'in döngüsü yerine film.js'i, --kod ile kod.js'i koyar. Playwright ve Chrome gerekir."""
 import base64, functools, http.server, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 KOK = Path(__file__).resolve().parents[2]
 bicim, klasor, *n = sys.argv[1:]
-bak = "--bak" in n; n = [float(x) for x in n if x != "--bak"]
+bak, film = "--bak" in n, "kod" if "--kod" in n else "film"; n = [float(x) for x in n if not x.startswith("--")]
 W, H = (1920, 1080) if bicim == "yatay" else (1080, 1920)
 
 
@@ -20,7 +20,7 @@ adres = f"http://127.0.0.1:{sunucu.server_port}"
 js = (KOK / "src/main.js").read_text("utf-8")
 son = "  requestAnimationFrame(t => { once = t; dongu(t); kok.classList.add(\"hazir\"); });"
 assert js.count(son) == 1
-js = js.replace(son, '  window.film = await (await import("/tools/film/film.js")).hazirla({ yerlestir, ciz: () => cizer.render(sahne, kamera), kaynak: cizer.domElement }); return;')
+js = js.replace(son, f'  window.film = await (await import("/tools/film/{film}.js")).hazirla({{ yerlestir, s, ciz: () => cizer.render(sahne, kamera), kaynak: cizer.domElement }}); return;')
 Path(klasor).mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True, args=["--use-angle=metal"])
