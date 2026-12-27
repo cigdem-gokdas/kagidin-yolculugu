@@ -1,4 +1,4 @@
-// "Kodla çizildi" filmi: ekranda yazılan gerçek kod tel çizime, tel çizim görüntüye döner. Sitede kullanılmaz.
+// Kâğıdın yolculuğu, ikinci film: açılışta yazılan gerçek kod tel çizime, tel çizim görüntüye döner; sonda yolculuk başa sarar. Sitede kullanılmaz.
 import * as THREE from "three";
 import { egri, arasi } from "/src/yol.js";
 import { UNITE, DUZEY, VARAK, KESIM, YAPISTIR, KATLAMA, RAF } from "/src/sahne.js";
@@ -24,7 +24,7 @@ export async function hazirla({ yerlestir, s }) {
     for (let m of l.map(x => x.slice(g0))) { while (m.length > en) { let k = m.lastIndexOf(" ", en); if (k < 12) k = en; r.push(m.slice(0, k)); m = "    " + m.slice(k).trimStart(); } r.push(m); }
     return r;
   };
-  const KOD = { kagit: parca("kart", "export class Tabaka", 6), tram: parca("kart", "float c = cos(aci)", 3), tutkal: parca("kart", "  tutkalla(meme) {", 7), kutu: parca("kart", "katla({ yan = 0", 8) };
+  const KOD = { kagit: parca("kart", "export class Tabaka", 6) };
   const RENK = [[/^\/\/.*/, "#6f8b9b"], [/^(["'`]).*?\1/, "#ff6fa8"], [/^\b(export|class|extends|constructor|const|let|new|this|return|super|for|float|vec2|mat2|if)\b/, "#46c8f5"], [/^\d*\.?\d+/, "#ffd23c"], [/^[A-Za-zğüşıöçĞÜŞİÖÇ_]+/, "#f4efe2"], [/^\s+/, "#fff"], [/^./, "#9fb6c3"]];
   const kodYaz = (l, x, y, b, harf, imlec = true) => {
     g.font = `500 ${b}px Menlo, monospace`; g.fontStretch = "normal"; g.letterSpacing = "0px"; const w = g.measureText("m").width; let n = harf, sx = x, sy = y;
@@ -49,8 +49,31 @@ export async function hazirla({ yerlestir, s }) {
   Y(4.5, 5.5, "Camgöbeği", KREM, [20.6, 4.5, -4.8, 7.4], [16.4, 8.6, -4.8, 6.4]); Y(5.5, 6.5, "Macenta", KREM, [34.6, .03, 4.3, 6.6, true], [33.6, .03, 6, 5.4, true]);
   Y(6.5, 7.5, "Sarı", "#102633", [52.6, 4.5, -4.8, 6], [45.8, 8.6, -4.8, 4.6]); Y(7.5, 8.5, "Siyah", KREM, [69, 4.5, -4.8, 6.8], [65.4, 8.8, -4.8, 5.4]);
   Y(8.5, 11.5, "Altın varak", "#f3bd4d", [VARAK + .4, 5.6, -5, 10.4], [VARAK - .6, 10, -4.8, 7.2]); Y(11.5, 13.5, "Özel kesim", KREM, [KESIM + 1, 5.6, -5, 10], [KESIM + 1.2, 10, -4.8, 6.8]);
-  Y(13.5, 16.5, "Yapıştırma", "#102633", [YAPISTIR + 2.6, 5.9, -5.4, 8.6], [YAPISTIR + 4.6, 6.7, -5.4, 5.6]); Y(18.75, 21, "Bir kutudan binlercesine", KREM, [KATLAMA - .6, 7.2, -8, 17], [KATLAMA - 1.4, 9, -8, 11]);
+  Y(13.5, 16.5, "Yapıştırma", "#102633", [YAPISTIR + 2.6, 5.9, -5.4, 8.6], [YAPISTIR + 4.6, 6.7, -5.4, 5.6]); Y(18.75, 21, "Bir kutudan binlercesine", KREM, [KATLAMA - .6, 7.2, -6.2, 16], [KATLAMA - 1.4, 9, -8, 11]);
   Y(21, 21.75, "Ambalaj", "#102633", [RAF[0] - .6, 5.1, -5, 6.6], [RAF[0], 7, -5, 5.6]); Y(21.75, 22.5, "Kurumsal", "#102633", [RAF[1] + .4, 5.1, -5, 7], [RAF[1], 6.8, -5, 5.8]); Y(22.5, 23.25, "Yayın", "#102633", [RAF[2] - .4, 5, -5, 4.8], [RAF[2], 6.8, -5, 4.4]);
+
+  // --- süsler: duvarda kabaran petekler, odaların havada dönen parçaları ---
+  const ODA = [[-70, 14, "#cfc3aa"], [14, 30, "#1ba9dc"], [30, 46, "#d92b74"], [46, 62, "#f6c917"], [62, 79, "#1d1f22"], [79, 107, "#143247"], [107, 125, "#e8694f"], [125, 156, "#143247"], [156, 196, "#e2d8c3"], [196, 278, "#e6aa37"]];
+  const rs = i => { const v = Math.sin(i * 91.7 + 4.1) * 24634.6345; return v - Math.floor(v); }, odaR = x => ODA.find(o => x < o[1])[2], ns = new THREE.Object3D(), rk = new THREE.Color();
+  const PR = 1.12, petekler = []; for (let j = 0; j < 11; j++) for (let x = -24 + (j & 1) * PR * .866; x < 226; x += PR * 1.732) petekler.push([x, 4.7 + j * PR * 1.5]);
+  const petek = new THREE.InstancedMesh(new THREE.CylinderGeometry(PR * .93, PR * .985, 1, 6).rotateX(Math.PI / 2).translate(0, 0, .5), new THREE.MeshStandardMaterial({ roughness: .85, envMapIntensity: .7 }), petekler.length);
+  petekler.forEach(([x], i) => { rk.set(odaR(x)); const l = rs(i); rk.offsetHSL(0, 0, (l - .5) * .07); if (l > .965 && x > 79) rk.set("#e6aa37"); petek.setColorAt(i, rk); });
+  petek.frustumCulled = false; petek.castShadow = petek.receiveShadow = true; sahne.add(petek);
+  const M = (c, r = .35, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, envMapIntensity: 1.1 }), damlaG = new THREE.SphereGeometry(.42, 32, 20), halka = new THREE.TorusGeometry(.62, .1, 10, 6), kupG = new THREE.BoxGeometry(.8, .8, .8), kagitG = new THREE.CylinderGeometry(.55, .55, .06, 6);
+  // [x0, x1, şekil, renkler]
+  const SUS = [[15, 29, damlaG, ["#fffdf8", "#0b7fae", "#7fdcff"], .12], [31, 45, damlaG, ["#ff8dbd", "#96124c", "#fffdf8"], .12], [47, 61, damlaG, ["#fffdf8", "#d99a00", "#ffe680"], .12], [63, 78, damlaG, ["#4a4f55", "#0a0b0c", "#8b9298"], .1],
+    [80, 95, halka, ["#ffc04a", "#e9a72f"], .2, 1], [95, 106.5, kagitG, ["#1ba9dc", "#d92b74", "#f6c917", "#fffdf8"], .6], [108, 124, halka, ["#ffd9c9", "#a83a26", "#ffc845"], .4], [126, 155, kupG, ["#1f679b", "#e6aa37", "#ee5f4b", "#fffdf8"], .5], [157, 196, kagitG, ["#1f679b", "#e6aa37", "#ee5f4b", "#1ba9dc"], .5]];
+  const susler = SUS.flatMap(([a, b, G, renk, pur, met], k) => Array.from({ length: Math.round((b - a) * .95) }, (_, i) => {
+    const n = k * 50 + i, o = new THREE.Mesh(G, M(renk[i % renk.length], pur, met ?? 0)); o.castShadow = true;
+    o.userData = { x: a + (i + .5 + (rs(n) - .5) * .8) * (b - a) / Math.round((b - a) * .95), y: 3.6 + rs(n + .3) * 6.4, z: -7.7 + rs(n + .6) * .8, n, b: .45 + rs(n + .8) * .75 }; sahne.add(o); return o;
+  })).filter(o => {                                               // yazının önüne ve arkasına süs gelmez
+    const { x, y } = o.userData, ust = yazilar.some(m => Math.abs(m.position.x - x) < m.geometry.parameters.width / 2 + 1.6 && Math.abs(m.position.y - y) < m.geometry.parameters.height / 2 + .7); if (ust) sahne.remove(o); return !ust;
+  });
+  const susle = (a, px) => {                                       // petekler kâğıdın geçtiği yerde dalga dalga kabarır
+    petekler.forEach(([x, y], i) => { const d = Math.hypot(x - px, (y - 5) * .8), h = .16 + .16 * Math.sin(a * 1.6 + x * .55 + y * .7) + .62 * Math.exp(-((d - 3.5) ** 2) / 14) * (.55 + .45 * Math.sin(d * 1.5 - a * 5)); ns.position.set(x, y, -9.02); ns.rotation.set(0, 0, 0); ns.scale.set(1, 1, Math.max(.04, h)); ns.updateMatrix(); petek.setMatrixAt(i, ns.matrix); });
+    petek.instanceMatrix.needsUpdate = true;
+    for (const o of susler) { const { x, y, z, n, b } = o.userData; o.position.set(x, y + Math.sin(a * 1.1 + n) * .35, z); o.rotation.set(a * (.3 + rs(n) * .7) + n, a * (.4 + rs(n + 2) * .8), n); o.scale.setScalar(b); }
+  };
 
   // --- presten sıçrayan altın ve kâğıt parçaları ---
   const sacil = (n, m, bx, bz) => { const o = new THREE.InstancedMesh(new THREE.PlaneGeometry(.17, .11), m, n); o.frustumCulled = false; o.visible = false; sahne.add(o); return { o, n, bx, bz }; };
@@ -75,7 +98,7 @@ export async function hazirla({ yerlestir, s }) {
   zemin.position.set(70, .004, 0); zemin.material.toneMapped = false; zemin.visible = false; sahne.add(zemin); if (odalar.length !== 10) throw Error(`oda ${odalar.length}`);
   const arka = sahne.background, koyuZemin = new THREE.Color(GECE);
   const telCiz = () => {
-    const kapat = [...odalar, ...yazilar], eski = kapat.map(o => o.visible); kapat.forEach(o => { o.visible = false; }); zemin.visible = true; sahne.background = koyuZemin;
+    const kapat = [...odalar, ...yazilar, petek, ...susler], eski = kapat.map(o => o.visible); kapat.forEach(o => { o.visible = false; }); zemin.visible = true; sahne.background = koyuZemin;
     sahne.overrideMaterial = dolgu; cizer.render(sahne, kamera); zemin.visible = false; sahne.background = null; cizer.autoClear = false; sahne.overrideMaterial = tel; cizer.render(sahne, kamera);
     cizer.autoClear = true; sahne.overrideMaterial = null; sahne.background = arka; kapat.forEach((o, i) => { o.visible = eski[i]; });
   };
@@ -107,14 +130,12 @@ export async function hazirla({ yerlestir, s }) {
     [24.75, 30, egri([[24.75, .03], [30, .06]]), (u, T, t) => kur(K().x + .2, K().y - .1, 0, 9.5, ara(-14, 14, (t - 24.75) / 2), 14, 7, 38, 0)],
   ];
   const cekim = t => CEKIM.find(x => t < x[1]) ?? CEKIM.at(-1);
-  const kur1 = a => { const [t0, t1, yer, kam] = cekim(a), T = yer(a); kamera.fov = 35; kamera.updateProjectionMatrix(); yerlestir(T, a); for (const o of yazilar) o.visible = a >= o.userData.an[0] && a < o.userData.an[1]; if (a > 21.75 && a < 23.25) don.visible = false; patlat(altin, VARAK, a < 11.5 ? a - 9.5 : -1); patlat(kirpik, KESIM, a < 13.5 ? a - 12 : -1); kam?.((a - t0) / (t1 - t0), T, a); };
+  const kur1 = a => { const [t0, t1, yer, kam] = cekim(a), T = yer(a); kamera.fov = 35; kamera.updateProjectionMatrix(); yerlestir(T, a); for (const o of yazilar) o.visible = a >= o.userData.an[0] && a < o.userData.an[1]; if (a > 21.75 && a < 23.25) don.visible = false; patlat(altin, VARAK, a < 11.5 ? a - 9.5 : -1); patlat(kirpik, KESIM, a < 13.5 ? a - 12 : -1); susle(a, don.visible ? don.position.x : tabaka.position.x); kam?.((a - t0) / (t1 - t0), T, a); };
 
   // --- tel çizimin göründüğü yer: null, "hep" ya da çizim yolu ---
   const daire = (r) => { g.beginPath(); g.arc(W * .5, H * .46, r, 0, 7); };
-  const R = Math.hypot(W, H) * .6, bant = (a, b) => t => {               // ışık çizgisi ekranı tarar, geçtiği yer tele döner
-    const p = arasi(a, a + .55, t), q = arasi(b - .55, b, t); return p <= 0 || q >= 1 ? null : [q, p];
-  };
-  const TARA = [[bant(6.55, 7.5), "tram"], [bant(13.9, 16.1), "tutkal"], [bant(16.75, 18.3), "kutu"]];
+  const R = Math.hypot(W, H) * .6, dar = (a, b) => t => { const u = (t - a) / (b - a); return u <= 0 || u >= 1 ? null : [ara(-.3, 1, u), ara(0, 1.3, u)]; };      // röntgen bandı: ekranı tarar, geçtiği yer tele döner
+  const TARA = [[dar(14.2, 15.5), 0], [dar(16.8, 17.9), 0]];
   const [parla, gP] = tuval(); parla.width = W >> 2; parla.height = H >> 2;
 
   return t => {
@@ -143,10 +164,9 @@ export async function hazirla({ yerlestir, s }) {
     else if (t < 3.8) { g.save(); g.beginPath(); g.rect(0, 0, W, H); g.moveTo(W / 2 + R * acil, H * .46); g.arc(W / 2, H * .46, R * acil, 0, Math.PI * 2, true); g.closePath(); g.clip(); koy(g, cB); g.restore(); g.lineWidth = 10 * (1 - acil) + 1; g.strokeStyle = "#ffd23c"; daire(R * acil); g.stroke(); }
     else if (t > 24.85) { g.save(); daire(R * kapan + 1); g.clip(); koy(g, cB); g.restore(); if (kapan < 1) { g.lineWidth = 6; g.strokeStyle = "#ffd23c"; daire(R * kapan + 1); g.stroke(); } }
     else if (tara) {
-      const [[q, p], ad] = tara, l = KOD[ad], b = dik ? 32 : 32, eg = H * .12, kose = o => ara(-eg, W + eg, o);
+      const [[q, p]] = tara, eg = H * .12, kose = o => ara(-eg, W + eg, o);
       g.save(); g.beginPath(); g.moveTo(kose(q) + eg / 2, 0); g.lineTo(kose(p) + eg / 2, 0); g.lineTo(kose(p) - eg / 2, H); g.lineTo(kose(q) - eg / 2, H); g.closePath(); g.clip(); koy(g, cB);
-      const y0 = H - (dik ? 330 : 70) - l.length * b * 1.55, gr = g.createLinearGradient(0, y0 - 160, 0, y0); gr.addColorStop(0, "#0b1d2900"); gr.addColorStop(1, "#0b1d29d8"); g.fillStyle = gr; g.fillRect(0, y0 - 160, W, H);
-      const t0 = { tram: 6.6, tutkal: 14.1, kutu: 16.9 }[ad]; kodYaz(l, dik ? 60 : 90, y0 + b, b, (t - t0) * (ad === "tutkal" ? 420 : 620)); g.restore();
+      g.restore();
       g.lineWidth = 7; g.strokeStyle = "#ffd23c"; for (const o of [p, q]) if (o > 0 && o < 1) { g.beginPath(); g.moveTo(kose(o) + eg / 2, 0); g.lineTo(kose(o) - eg / 2, H); g.stroke(); }
     }
     // açılış: kod yazıldıkça kâğıt belirir
@@ -158,7 +178,7 @@ export async function hazirla({ yerlestir, s }) {
     }
     // kapanış
     if (t > 25.2) {
-      const sol = dik ? 70 : 110, b = dik ? 238 : 250, l = ["Her karesi", "kodla çizildi"], y = dik ? H * .3 : H * .36;
+      const sol = dik ? 70 : 110, b = dik ? 238 : 250, l = ["Kâğıdın", "yolculuğu"], y = dik ? H * .3 : H * .36;
       g.fillStyle = "#faf4e8"; const z = cik((t - 26) / .7); if (z > 0) { g.save(); g.beginPath(); g.moveTo(0, 0); g.lineTo((W + H * .21) * z, 0); g.lineTo((W + H * .21) * z - H * .2, H); g.lineTo(0, H); g.fill(); g.restore(); }
       l.forEach((m, i) => {
         const u = cik((t - 26.1 - i * .12) / .6), Y = y + i * b * .93; if (u <= 0) return; yazi(g, b); g.save(); g.beginPath(); g.rect(0, Y - b * .95, W, b * 1.2); g.clip();
