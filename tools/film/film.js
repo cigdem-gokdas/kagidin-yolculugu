@@ -18,7 +18,7 @@ export async function hazirla({ yerlestir, ciz, kaynak }) {
   const W = innerWidth, H = innerHeight, dik = H > W, c = document.createElement("canvas"), g = c.getContext("2d", { alpha: false });
   c.width = W; c.height = H; c.style.cssText = "position:fixed;inset:0;z-index:99"; document.body.append(c);
   const logo = new Image(); logo.src = "/assets/logo.webp"; await logo.decode();
-  const boy = dik ? 190 : 210, sol = dik ? 70 : 100, alt = dik ? H - 420 : H - 96;
+  const boy = dik ? 170 : 210, sol = dik ? 70 : 100, alt = dik ? H - 420 : H - 96;
   const yaz = (b, kalin = 800) => { g.font = `${kalin} ${b}px "Bricolage Grotesque Variable"`; g.fontStretch = "condensed"; g.letterSpacing = `${-b * .005}px`; };
   await document.fonts.load('800 40px "Bricolage Grotesque Variable"', "ğışçöü");
   // satır, görünmez bir çizginin altından yükselir
@@ -48,7 +48,7 @@ export async function hazirla({ yerlestir, ciz, kaynak }) {
     const o = arasi(26.55, 26.95, t);
     if (o > 0) {
       g.globalAlpha = o; g.fillStyle = "#faf4e8"; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
-      const x = sol, lw = dik ? 700 : 620, lh = lw * .35, p = lw * .06, L = cik((t - 26.85) / .7), y0 = dik ? H * .25 : H * .12;
+      const x = sol, lw = dik ? 700 : 620, lh = lw * .35, p = lw * .06, L = cik((t - 26.85) / .7), y0 = dik ? H * .14 : H * .12;
       g.save(); g.beginPath(); g.rect(x, y0, (lw + 2 * p) * L, lh + 2 * p); g.clip(); g.fillStyle = GECE; g.beginPath(); g.roundRect(x, y0, lw + 2 * p, lh + 2 * p, 22); g.fill(); g.drawImage(logo, x + p, y0 + p, lw, lh); g.restore();
       const b = dik ? 180 : 200, ilk = y0 + lh + 2 * p + b * 1.25, s = dik ? ["Sıradaki", "yolculuk", "sizin işinizin"] : ["Sıradaki yolculuk", "sizin işinizin"];
       s.forEach((m, i) => satir(m, x, ilk + i * b * .95, b, GECE, cik((t - 27.15 - i * .12) / .6)));
