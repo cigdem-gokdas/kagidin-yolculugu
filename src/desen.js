@@ -50,7 +50,7 @@ function doku(c, renkli = false) {
 
 export async function desenler() {
   const logo = new Image(); logo.src = "./assets/logo.webp";
-  await Promise.all([logo.decode(), document.fonts.load('800 40px "Bricolage Grotesque Variable"', "GÖKTAŞ")]).catch(() => {});
+  await Promise.all([logo.decode(), document.fonts.load('800 40px "Bricolage Grotesque Variable"', "Kutu ğış")]).catch(() => {});
   const W = Math.round(TABAKA.boy * PX), H = Math.round(TABAKA.en * PX);
   const [a, g] = tuval(W, H);
   g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
@@ -88,7 +88,7 @@ export async function desenler() {
       c.closePath(); (i * 3 + j * 5) % 4 === 0 ? c.fill() : c.stroke();
     }
   });
-  yerles(m, -der / 2 - yuk / 2, 0, c => { yazi(c, "Markanızın dokunulabilir hali", 0, 0.125 * PX, 700, 1.72 * PX); });
+  yerles(m, -der / 2 - yuk / 2, 0, c => { yazi(c, "Markanızın dokunulabilir hali", 0, 0.15 * PX, 700, 1.72 * PX); });
 
   const kapakResmi = (zemin, tohum, baslik) => {                   // katalog, afiş ve kitap yüzleri
     const [c, k] = tuval(512, 700); k.fillStyle = zemin; k.fillRect(0, 0, 512, 700);

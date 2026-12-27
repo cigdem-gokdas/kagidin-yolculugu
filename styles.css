@@ -4,7 +4,7 @@
 html{background:var(--krem);-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--yazi);color:var(--gece);font-size:1.125rem;line-height:1.5}
 h1,h2,h3,p,ol,figure{margin:0;padding:0}
-h1,h2{font-stretch:75%;font-weight:800;line-height:.92;letter-spacing:-.02em;text-wrap:balance}
+h1,h2{font-stretch:75%;font-weight:800;line-height:.94;letter-spacing:-.005em;text-wrap:balance}
 h1{font-size:clamp(3.6rem,11vw,10rem)}
 h2{font-size:clamp(2.7rem,6.4vw,6rem)}
 a{color:inherit}
