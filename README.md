@@ -74,6 +74,7 @@ Sonra <http://localhost:8000> adresini aç: havada bir kâğıt görünmeli, kay
 | `src/kart.js` | kâğıdın bükülmesi, kutunun katlanması, baskı ve varak malzemesi |
 | `src/desen.js` | tabakaya basılan desen |
 | `src/yol.js` | hareketleri yumuşatan iki fonksiyon |
+| `tools/film` | aynı sahneden 30 saniyelik tanıtım videosunu çizen betikler |
 
 ## Nasıl yapıldı?
 
