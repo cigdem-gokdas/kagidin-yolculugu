@@ -119,6 +119,24 @@ export class Kutu extends THREE.Group {
     });
   }
 
+  /** Ön ve arka yüzün iç kenarlarına, kulakların yapışacağı yere tutkal çizgileri koyar. */
+  tutkal(malzeme) {
+    const { en, der, yuk, kulak } = KUTU, a = der / 2, boy = yuk * .8;
+    this.cizgiler = [[this.on, -1], [this.arka, 1]].flatMap(([yuz, s]) => [-1, 1].map(k => {
+      const m = new THREE.Mesh(new THREE.CapsuleGeometry(.045, boy - .09, 4, 10).rotateZ(Math.PI / 2).translate(boy / 2, 0, 0), malzeme);
+      m.scale.z = .5; m.position.set(s > 0 ? yuk * .1 : -yuk * .9, k * (en / 2 - kulak / 2), -KALIN - .012); m.visible = false;
+      yuz.add(m); return { m, bas: s > 0 ? a + yuk * .1 : -a - yuk * .9, boy };
+    }));
+  }
+  /** meme: tutkal memesinin tabana göre yeri. Karton +x yönünde aktığı için çizgi sağdan sola uzar. */
+  tutkalla(meme) {
+    for (const { m, bas, boy } of this.cizgiler) {
+      const o = Math.min(1, Math.max(0, (bas + boy - meme) / boy)); m.visible = o > .02;
+      m.scale.x = Math.max(.02, o); m.userData.x0 ??= m.position.x; m.position.x = m.userData.x0 + boy * (1 - o);
+    }
+    return this.cizgiler.some(({ bas, boy }) => meme > bas && meme < bas + boy);
+  }
+
   katla({ yan = 0, on = 0, arka = 0, kapak = 0, dil = 0 }) {
     const c = Math.PI / 2;
     this.yan.forEach((y, i) => {

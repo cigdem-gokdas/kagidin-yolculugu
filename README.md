@@ -15,15 +15,15 @@
 
 *Kâğıt her odada bir renk alır: camgöbeği, macenta, sarı, siyah.*
 
-<img src="docs/varak.jpg" width="424" alt="Dört rengi basılmış tabaka, ortasında Göktaş Matbaa logosu ve altın varak altıgenler"> <img src="docs/katlama.jpg" width="424" alt="Kesilmiş karton katlanıp kapağı açık bir kutuya dönüşüyor">
+<img src="docs/varak.jpg" width="424" alt="Dört rengi basılmış tabaka, ortasında Göktaş Matbaa logosu ve altın varak altıgenler"> <img src="docs/yapistirma.jpg" width="424" alt="Kesilmiş karton yapıştırma makinesinde ilerliyor, memeler kenarlara tutkal çekiyor">
 
-*Varak ışıkta parlar. Kesilen karton katlanıp kutu olur.*
+*Varak ışıkta parlar. Kesilen karton yapıştırma makinesinden geçer, tutkal çekilir ve kanatlar kalkar.*
 
 <img src="docs/seri.jpg" width="424" alt="Aynı kutudan sıra sıra dizilmiş yüzlerce kopya"> <img src="docs/urunler.jpg" width="424" alt="Kutu, ürün kılıfı ve kâğıt çanta renkli kaidelerin üstünde">
 
 *Bir kutudan binlercesi çıkar, sonra ürünler gelir.*
 
-<img src="docs/tel-renk.jpg" width="210" alt="Telefonda macenta odası"> <img src="docs/tel-varak.jpg" width="210" alt="Telefonda varak baskı"> <img src="docs/tel-kutu.jpg" width="210" alt="Telefonda kapanmış kutu"> <img src="docs/tel-urunler.jpg" width="210" alt="Telefonda ürünler">
+<img src="docs/tel-renk.jpg" width="210" alt="Telefonda macenta odası"> <img src="docs/tel-varak.jpg" width="210" alt="Telefonda varak baskı"> <img src="docs/tel-yapistirma.jpg" width="210" alt="Telefonda yapıştırma makinesi"> <img src="docs/tel-urunler.jpg" width="210" alt="Telefonda ürünler">
 
 *Telefonda kamera dik ekrana göre yer değiştirir.*
 
@@ -35,7 +35,8 @@
 | Dört renk | her merdaneden geçişte bir renk eklenir |
 | Varak ve gofre | altın desen basılır |
 | Özel kesim | kalıp iner, fazla kâğıt düşer |
-| Katlama | düz karton kutu olur |
+| Katlama ve yapıştırma | makine tutkalı çeker, kanatları kaldırır |
+| Kutu | kapak kapanır |
 | Seri üretim | kutu çoğalır |
 | Ürünler | ambalaj, kurumsal baskı, katalog ve yayın |
 | Matbaa | gerçek makine fotoğrafları ve işin dört adımı |
@@ -69,7 +70,7 @@ Sonra <http://localhost:8000> adresini aç: havada bir kâğıt görünmeli, kay
 | `index.html` | metinler, duraklar, form |
 | `styles.css` | yazı, düzen, telefon görünümü |
 | `src/main.js` | kaydırma, zaman çizelgesi, kamera, form |
-| `src/sahne.js` | odalar, baskı üniteleri, presler, ürünler |
+| `src/sahne.js` | odalar, baskı üniteleri, presler, yapıştırma makinesi, ürünler |
 | `src/kart.js` | kâğıdın bükülmesi, kutunun katlanması, baskı ve varak malzemesi |
 | `src/desen.js` | tabakaya basılan desen |
 | `src/yol.js` | hareketleri yumuşatan iki fonksiyon |
@@ -78,7 +79,7 @@ Sonra <http://localhost:8000> adresini aç: havada bir kâğıt görünmeli, kay
 
 - **Hazır 3B model yok.** Makineler, kâğıt, kutu ve ürünler kodla çizilir. Hazır görsel olarak yalnız matbaanın logosu ve iki makine fotoğrafı var.
 - **Baskı gerçek mantıkla ilerler.** Desen dört renge ayrılır. Kâğıdın yalnız merdaneyi geçen kısmı o rengi alır.
-- **Kutu tek parça kartondan katlanır.** Yan, ön, arka ve kapak kendi kırım çizgisinden döner.
+- **Kutu tek parça kartondan katlanır.** Yan, ön, arka ve kapak kendi kırım çizgisinden döner. Kanatların kalkması kartonun makinedeki yerine bağlıdır.
 - **Boş yere çizmez.** Hiçbir şey kıpırdamıyorsa ekran yeniden çizilmez. Cihaz zorlanırsa çözünürlük düşer.
 
 ## Teknolojiler

@@ -3,14 +3,16 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { TABAKA, KUTU } from "./desen.js";
+import { arasi } from "./yol.js";
 import { kartMalzemesi, Tabaka, Kutu, fire } from "./kart.js";
 
 export const UNITE = [14, 30, 46, 62];
+export const TUTKAL = -2.7, KALDIR = [-0.6, 2.2], DIK = [2.4, 4.6];      // yapıştırma makinesinin içindeki yerler, ortasına göre
 export const DUZEY = 2.3;                                          // kâğıdın hattaki yüksekliği
-export const VARAK = 88, KESIM = 100, KATLAMA = 113, RAF = [137, 148, 159], SON = 178;
+export const VARAK = 88, KESIM = 100, YAPISTIR = 117, KATLAMA = 141, RAF = [165, 176, 187], SON = 206;
 const ODALAR = [
   [-70, 14, "#cfc3aa"], [14, 30, "#1ba9dc"], [30, 46, "#d92b74"], [46, 62, "#f6c917"], [62, 79, "#1d1f22"],
-  [79, 128, "#143247"], [128, 168, "#e2d8c3"], [168, 250, "#e6aa37"],
+  [79, 107, "#143247"], [107, 125, "#e8694f"], [125, 156, "#143247"], [156, 196, "#e2d8c3"], [196, 278, "#e6aa37"],
 ];
 
 export function kur(canvas, d, telefon) {
@@ -91,6 +93,48 @@ export function kur(canvas, d, telefon) {
   const varakPres = pres(VARAK, altin);
   const kesimPres = pres(KESIM, mat("#c79a62", 0.75));
 
+  // --- katlama ve yapıştırma makinesi: kayışlar kartonu taşır, tutkal akar, eğri raylar kanatları kaldırır ------
+  const yapistir = new THREE.Group(); yapistir.position.x = YAPISTIR; sahne.add(yapistir);
+  const govdeM = mat("#5d7280", 0.45, 0.35), beyaz = mat("#f4f3ee", 0.5), merdane = [];
+  const kayisT = d.kayis(); const kayisM = new THREE.MeshStandardMaterial({ map: kayisT, roughness: 0.75 });
+  for (const z of [-2.75, 2.75]) {
+    koy(kutuGeo(12.4, 1.05, 0.2, 0.05), govdeM, 0, DUZEY - 0.95, z, yapistir);
+    for (const x of [-5.4, -1.8, 1.8, 5.4]) { koy(kutuGeo(0.34, DUZEY - 1.4, 0.34, 0.04), celik, x, (DUZEY - 1.4) / 2, z, yapistir); koy(new THREE.CylinderGeometry(0.3, 0.34, 0.12, 20), celik, x, 0.06, z, yapistir); }
+  }
+  for (let i = 0; i < 13; i++) { const o = koy(silGeo(0.11, 5.4, 14), celik, -5.7 + i * 0.95, DUZEY - 0.26, 0, yapistir); merdane.push(o); }
+  for (const z of [-0.62, 0, 0.62]) { const o = koy(new THREE.BoxGeometry(12.2, 0.1, 0.3), kayisM, 0, DUZEY - 0.07, z, yapistir); o.castShadow = false; }
+  // yuvarlak köşeli kemerler
+  const kemer = x => {
+    const yol = new THREE.CurvePath(), p = [[-2.75, DUZEY - 0.5], [-2.75, DUZEY + 1.9], [-2.2, DUZEY + 2.45], [2.2, DUZEY + 2.45], [2.75, DUZEY + 1.9], [2.75, DUZEY - 0.5]].map(([z, y]) => new THREE.Vector3(x, y, z));
+    yol.add(new THREE.LineCurve3(p[0], p[1])); yol.add(new THREE.QuadraticBezierCurve3(p[1], new THREE.Vector3(x, DUZEY + 2.45, -2.75), p[2])); yol.add(new THREE.LineCurve3(p[2], p[3]));
+    yol.add(new THREE.QuadraticBezierCurve3(p[3], new THREE.Vector3(x, DUZEY + 2.45, 2.75), p[4])); yol.add(new THREE.LineCurve3(p[4], p[5]));
+    koy(new THREE.TubeGeometry(yol, 60, 0.13, 12), koyu, 0, 0, 0, yapistir);
+  };
+  kemer(TUTKAL); kemer(-5.2);
+  // tutkal: depo, iki hortum, iki meme
+  koy(kutuGeo(1.5, 0.75, 1.5, 0.1), beyaz, TUTKAL, DUZEY + 2.95, 0, yapistir); koy(kutuGeo(1.52, 0.16, 1.52, 0.03), mat("#d92b3c", 0.5), TUTKAL, DUZEY + 2.95, 0, yapistir);
+  const tutkalM = mat("#ffc845", 0.12, 0, { emissive: "#c77f00", emissiveIntensity: 0.25 }), damla = [];
+  for (const y of [-1, 1]) {
+    const z = y * (KUTU.en / 2 - KUTU.kulak / 2);
+    koy(kutuGeo(0.34, 0.6, 0.34, 0.05), celik, TUTKAL, DUZEY + 0.92, z, yapistir);
+    const uc = koy(new THREE.CylinderGeometry(0.13, 0.04, 0.36, 18), koyu, TUTKAL, DUZEY + 0.46, z, yapistir); uc.castShadow = false;
+    koy(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 10), celik, TUTKAL, DUZEY + 1.8, z, yapistir);
+    koy(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.7, 2.9, y * 0.4], [1.15, 2.3, y * 0.9], [0.75, 1.3, z * 1.12], [0.16, 0.95, z]].map(([a, b, c]) => new THREE.Vector3(TUTKAL + a, DUZEY + b, c))), 30, 0.06, 10), mat("#2f6fd0", 0.4), 0, 0, 0, yapistir);
+    const a = koy(new THREE.CylinderGeometry(0.035, 0.05, 0.3, 12), tutkalM, TUTKAL, DUZEY + 0.17, z, yapistir); a.castShadow = false; damla.push(a);
+  }
+  // kanadı kaldıran eğri raylar
+  for (const y of [-1, 1]) {
+    const n = []; for (let i = 0; i <= 24; i++) { const x = KALDIR[0] - 1.6 + (KALDIR[1] - KALDIR[0] + 3) * i / 24, a = Math.PI / 2 * arasi(KALDIR[0], KALDIR[1], x); n.push(new THREE.Vector3(x, DUZEY - 0.1 * Math.cos(a) + KUTU.yuk * 0.8 * Math.sin(a), y * (KUTU.en / 2 + 0.12 * Math.sin(a) + KUTU.yuk * 0.8 * Math.cos(a)))); }
+    koy(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n), 60, 0.06, 12), celik, 0, 0, 0, yapistir);
+    for (const i of [3, 21]) { const p = n[i]; koy(new THREE.CylinderGeometry(0.05, 0.05, p.y - DUZEY + 0.75, 10), celik, p.x, (p.y + DUZEY - 0.75) / 2, p.z, yapistir); }
+  }
+  // kumanda ekranı ve acil durdurma, arkada durur
+  koy(kutuGeo(0.22, 3.1, 0.22, 0.03), celik, 3.6, DUZEY + 0.3, -3.3, yapistir);
+  const pano = new THREE.Group(); pano.position.set(3.6, DUZEY + 2.2, -3.2); pano.rotation.y = -0.12; yapistir.add(pano);
+  koy(kutuGeo(2.2, 1.7, 0.4, 0.07), beyaz, 0, 0, 0, pano); const ekranM = new THREE.MeshStandardMaterial({ map: d.pano(), roughness: 0.3, emissive: "#ffffff", emissiveMap: d.pano(), emissiveIntensity: 0.35 });
+  const cam = koy(new THREE.PlaneGeometry(1.5, 1.05), ekranM, -0.22, 0.12, 0.211, pano); cam.castShadow = false;
+  koy(silGeo(0.2, 0.06, 24), mat("#f6c917", 0.5), 0.78, -0.5, 0.22, pano); koy(silGeo(0.12, 0.18, 24), mat("#d92b3c", 0.4), 0.78, -0.5, 0.3, pano);
+
   // --- kâğıt ve ondan çıkan kutu ------------------------------------------------------------------------------
   const tabakaMat = kartMalzemesi(d, UNITE), kutuMat = kartMalzemesi(d, UNITE);
   kutuMat.userData.u.uMetal.value = 1; kutuMat.bumpScale = 3;
@@ -114,11 +158,12 @@ export function kur(canvas, d, telefon) {
     yerler.push([KATLAMA - 6.4 + x * 2.42 + (x > 2 ? 0.9 : 0), y * (KUTU.yuk + 0.03), -4.6 + z * 1.9, x + z + y * 3 + ((x * 7 + z * 3) % 4) * 0.4]);
   }
   cok.count = yerler.length; cok.castShadow = cok.receiveShadow = true; cok.frustumCulled = false; sahne.add(cok);
+  acik.tutkal(tutkalM);                                          // kopyalar alındıktan sonra: seri kutularda tutkal görünmez
   // kapalı kutu: kapak yukarı, ön yüz +z yönünde
   const kapaliQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)));
 
   // --- ürünler ------------------------------------------------------------------------------------------------
-  const krem = mat("#fffaf0", 0.8), gece = mat("#102633", 0.6), mavi = mat("#1f679b", 0.6), mercan = mat("#ee5f4b", 0.65), sari = mat("#e6aa37", 0.55);
+  const krem = mat("#fffaf0", 0.8), gece = mat("#102633", 0.6), mavi = mat("#1f679b", 0.6), mercan = mat("#ee5f4b", 0.65), sari = mat("#e6aa37", 0.55), mavi2 = mat("#1ba9dc", 0.6);
   const kaide = (x, z, gx, gy, gz, m = krem) => koy(kutuGeo(gx, gy, gz, 0.06), m, x, gy / 2, z);
   const resim = (r) => new THREE.MeshStandardMaterial({ map: r, roughness: 0.6 });
   const yuzlu = (gx, gy, gz, on, yan) => { const o = new THREE.Mesh(new THREE.BoxGeometry(gx, gy, gz), [yan, yan, yan, yan, on, yan]); o.castShadow = o.receiveShadow = true; return o; };
@@ -132,15 +177,18 @@ export function kur(canvas, d, telefon) {
     yer(new THREE.Mesh(kutuGeo(1.5, 0.5, 1, 0.02), mercan), X - 2.7, 0.65, -0.2, 0.5).castShadow = true;
   }
   {
-    const X = RAF[1];                                              // kurumsal: dosya, antetli, kartvizit, zarf
+    const X = RAF[1];                                              // kurumsal: dosya, antetli, broşür
     kaide(X, -0.6, 7, 0.9, 3.4, mavi);
     const dayali = (o, x, z, e, ry = 0) => yer(o, x, 0.9 + e / 2 * Math.cos(0.2) + 0.03, z, ry, -0.2);
     dayali(yuzlu(2, 2.8, 0.1, resim(d.kapakResmi("#102633", 77, "Dosya")), gece), X - 2.1, -1.2, 2.8, 0.18);
     dayali(yuzlu(1.95, 2.7, 0.04, resim(d.kapakResmi("#fffdf8", 5, "Antetli")), krem), X + 0.35, -1.35, 2.7, -0.06);
     dayali(yuzlu(1.5, 2.1, 0.18, sari, krem), X + 2.5, -1.1, 2.1, -0.3);
-    for (let i = 0; i < 9; i++) yer(new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.035, 0.62), i % 3 ? krem : gece), X - 0.9 + Math.sin(i * 3) * 0.05, 0.92 + i * 0.04, 0.45, 0.25 + Math.sin(i) * 0.1).castShadow = true;
-    for (let i = 0; i < 5; i++) yer(new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.035, 0.62), mercan), X + 0.75 + i * 0.07, 0.92 + i * 0.04, 0.55, -0.35 + i * 0.06).castShadow = true;
-    yer(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.04, 0.8), krem), X + 2.4, 0.93, 0.5, -0.2).castShadow = true;
+    // üçe katlanan broşürler ayakta, yanlarında yatan bir deste
+    for (const [bx, bz, ry, renkler] of [[X - 0.9, 0.5, 0.2, [mercan, krem, mercan]], [X + 1.5, 0.45, -0.25, [krem, mavi2, krem]]]) {
+      const b = new THREE.Group(); yer(b, bx, 0.9, bz, ry); b.scale.setScalar(0.58);
+      renkler.forEach((m, i) => { const o = koy(new THREE.BoxGeometry(0.62, 1.25, 0.03), m, (i - 1) * 0.55, 0.625, 0, b); o.rotation.y = i & 1 ? 0.48 : -0.48; });
+    }
+    for (let i = 0; i < 7; i++) yer(new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 1.3), i % 2 ? krem : sari), X + 2.7 + Math.sin(i * 3) * 0.03, 0.92 + i * 0.043, 0.35, -0.2 + Math.sin(i) * 0.04).castShadow = true;
   }
   {
     const X = RAF[2];                                              // yayın: açık katalog, kitaplar, rulo, etiket
@@ -161,5 +209,5 @@ export function kur(canvas, d, telefon) {
   // --- son: altın oda -----------------------------------------------------------------------------------------
   koy(new THREE.CylinderGeometry(2, 2, 0.5, 6), gece, SON, 0.25, 0); koy(new THREE.CylinderGeometry(2.6, 2.6, 0.22, 6), krem, SON, 0.11, 0);
 
-  return { cizer, sahne, kamera, gunes, tabaka, tabakaMat, kutuMat, acik, don, artik, yaprak, yigin, silindirler, varakPres, kesimPres, cok, yerler, kapaliQ };
+  return { cizer, sahne, kamera, gunes, tabaka, tabakaMat, kutuMat, acik, don, artik, yaprak, yigin, silindirler, merdane, kayisT, damla, yapistir, varakPres, kesimPres, cok, yerler, kapaliQ };
 }

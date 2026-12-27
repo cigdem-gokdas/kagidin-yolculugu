@@ -96,5 +96,18 @@ export async function desenler() {
     k.fillStyle = zemin === "#fffdf8" ? "#102633" : "#fffdf8"; k.font = '800 74px "Bricolage Grotesque Variable", sans-serif'; if (baslik) k.fillText(baslik, 34, 580); else k.drawImage(logo, 66, 505, 380, 133);
     if (baslik) { k.fillRect(34, 620, 190, 10); k.fillRect(34, 644, 120, 10); } return doku(c, true);
   };
-  return { desen: doku(a), varak: doku(v), kapakResmi };
+  const kayis = () => {                                            // yapıştırma makinesinin kayışı: aktığı belli olsun diye ince dişli
+    const [c, k] = tuval(64, 16); k.fillStyle = "#1c8f93"; k.fillRect(0, 0, 64, 16); k.fillStyle = "#12696e"; k.fillRect(0, 0, 10, 16);
+    const t = doku(c, true); t.wrapS = THREE.RepeatWrapping; t.repeat.x = 12.2 / 0.6; return t;
+  };
+  let ekran;
+  const pano = () => {                                             // kumanda ekranı: açık kutunun çizimi
+    if (ekran) return ekran;
+    const [c, k] = tuval(300, 210); k.fillStyle = "#0e2a3a"; k.fillRect(0, 0, 300, 210); k.strokeStyle = "#7fe3d6"; k.lineWidth = 4; k.lineJoin = "round";
+    k.translate(98, 105); const o = 44;
+    for (const [x, y, w, h] of [[-der / 2, -en / 2, der, en], [-der / 2 - yuk, -en / 2, yuk, en], [der / 2, -en / 2, yuk, en], [der / 2 + yuk, -en / 2, der, en], [-der / 2, -en / 2 - yuk, der, yuk], [-der / 2, en / 2, der, yuk]]) k.strokeRect(x * o, y * o, w * o, h * o);
+    k.fillStyle = "#ffc845"; for (const x of [-der / 2 - yuk * 0.9, der / 2 + yuk * 0.1]) for (const y of [-1, 1]) k.fillRect(x * o, y * (en / 2 - 0.15) * o - 3, yuk * 0.8 * o, 6);
+    return ekran = doku(c, true);
+  };
+  return { desen: doku(a), varak: doku(v), kapakResmi, kayis, pano };
 }
